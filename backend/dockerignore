@@ -1,0 +1,38 @@
+# Version control
+.git
+.gitignore
+
+# Env / secrets - never bake these into the image
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model / data caches (mount as volumes instead, see docker-compose.yml)
+mlruns/
+spark-warehouse/
+*.ckpt
+*.safetensors
+*.bin
+huggingface_cache/
+
+# Editor / OS cruft
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docs / misc
+README.md
+*.md
+docs/

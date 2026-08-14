@@ -1,0 +1,36 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: multimodal-genai:latest
+    container_name: multimodal-genai
+    env_file:
+      - .env
+    ports:
+      - "7860:7860"   # Gradio UI
+      - "8000:8000"   # FastAPI / uvicorn
+    volumes:
+      - ./app:/app                     # your python source (mounted for live editing)
+      - model-cache:/root/.cache/huggingface   # persist downloaded HF models between runs
+      - mlflow-data:/app/mlruns        # persist mlflow experiment tracking data
+      - spark-warehouse:/app/spark-warehouse
+    # ----------------------------------------------------------
+    # GPU passthrough. Requires the NVIDIA Container Toolkit
+    # installed on the Docker host (nvidia-ctk / nvidia-docker2).
+    # Verify with: docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi
+    # ----------------------------------------------------------
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    shm_size: "8gb"   # PyTorch dataloaders / large batch ops need more than the 64mb default
+    restart: unless-stopped
+
+volumes:
+  model-cache:
+  mlflow-data:
+  spark-warehouse:

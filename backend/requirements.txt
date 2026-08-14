@@ -1,0 +1,151 @@
+# ============================================================
+# MULTIMODAL GENERATIVE AI SYSTEM
+# Python 3.11.x | Windows 64-bit
+# ============================================================
+#
+# IMPORTANT:
+# Install CUDA-enabled PyTorch, torchvision, and torchaudio
+# separately BEFORE installing this file.
+#
+# Use the official PyTorch installer to select the correct
+# CUDA build for your NVIDIA GPU and driver:
+# https://pytorch.org/get-started/locally/
+#
+# torchaudio, torch, and torchvision must all come from the
+# SAME release train (e.g. all 2.5.x, or all 2.6.x) and the
+# SAME CUDA build tag (e.g. all +cu124). Mixing versions is
+# the #1 cause of "it installs but nothing imports" errors.
+#
+# ============================================================
+
+
+# ============================================================
+# HUGGING FACE / GENERATIVE AI
+# ============================================================
+
+transformers==4.57.1
+diffusers==0.35.2
+accelerate==1.10.1
+safetensors==0.6.2
+huggingface_hub==0.34.4
+tokenizers==0.22.1
+
+
+# ============================================================
+# PYTORCH AUDIO
+# ============================================================
+#
+# DO NOT leave this unpinned. An unpinned torchaudio will
+# resolve to the newest release on PyPI, which can pull in a
+# CPU-only torch as a transitive dependency and silently
+# override/break the CUDA build you installed above.
+#
+# Set this to match your installed torch version EXACTLY,
+# e.g. if you installed torch==2.6.0+cu124, use:
+# torchaudio==2.6.0
+#
+# See: https://pytorch.org/get-started/locally/ for the
+# matching torchaudio version/CUDA tag for your torch build.
+
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+torchaudio==2.11.0+cu128
+
+
+# ============================================================
+# FRONTEND / API
+# ============================================================
+
+gradio==5.44.1
+fastapi==0.116.1
+uvicorn[standard]==0.35.0
+python-multipart==0.0.20
+requests==2.32.4
+
+
+# ============================================================
+# IMAGE PROCESSING
+# ============================================================
+
+Pillow==11.3.0
+
+
+# ============================================================
+# AUDIO PROCESSING
+# ============================================================
+
+pydub==0.25.1
+librosa==0.11.0
+soundfile==0.13.1
+
+
+# ============================================================
+# NUMERICAL / SCIENTIFIC COMPUTING
+# ============================================================
+
+numpy==2.2.6
+scipy==1.16.1
+pandas==2.3.2
+
+
+# ============================================================
+# MACHINE LEARNING UTILITIES
+# ============================================================
+
+scikit-learn==1.7.1
+
+
+# ============================================================
+# EXPERIMENT TRACKING / MLOPS
+# ============================================================
+
+mlflow==3.3.2
+
+
+# ============================================================
+# VECTOR SIMILARITY
+# ============================================================
+
+faiss-cpu==1.12.0
+
+
+# ============================================================
+# BIG DATA / DISTRIBUTED PROCESSING (APACHE SPARK)
+# ============================================================
+#
+# pyspark 4.1.2 is current stable as of this writing.
+# Compatibility requirements for this Spark line:
+#   - Python:  3.10+        (your 3.11 is fine)
+#   - Java:    17 or 21 JDK (must be installed at the OS/
+#              container level -- pip cannot provide this)
+#   - Pandas:  >=2.0.0       (2.3.2 above satisfies this)
+#   - NumPy:   >=1.21        (2.2.6 above satisfies this)
+#   - PyArrow: >=11.0.0
+#
+# pyspark itself does not pin numpy/pandas/pyarrow versions,
+# it just requires the above minimums -- your existing pins
+# already satisfy them, so no changes needed there.
+
+pyspark==4.1.2
+pyarrow==17.0.0
+
+
+# ============================================================
+# CONFIGURATION
+# ============================================================
+
+python-dotenv==1.1.1
+
+
+# ============================================================
+# TESTING
+# ============================================================
+
+pytest==8.4.1
+
+
+# ============================================================
+# VISUALIZATION / ANALYSIS
+# ============================================================
+
+matplotlib==3.10.5
