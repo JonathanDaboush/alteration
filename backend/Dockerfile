@@ -25,14 +25,10 @@ ENV PATH="${JAVA_HOME}/bin:${PATH}"
 WORKDIR /app
 
 # ------------------------------------------------------------
-# Install CUDA-enabled torch/torchvision/torchaudio FIRST,
-# pinned to the exact CUDA build matching the base image above.
-# Adjust cu124 / torch version to match your GPU + driver.
+# Install all backend Python dependencies from requirements.txt.
+# The requirements file includes the PyTorch wheel index, so the
+# CUDA-enabled torch packages can be resolved there.
 # ------------------------------------------------------------
-RUN python3.11 -m pip install --no-cache-dir \
-    torch==2.6.0 torchvision==0.21.0 torchaudio==2.6.0 \
-    --index-url https://download.pytorch.org/whl/cu124
-
 COPY requirements.txt .
 RUN python3.11 -m pip install --no-cache-dir -r requirements.txt
 

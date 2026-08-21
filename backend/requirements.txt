@@ -47,6 +47,7 @@ tokenizers==0.22.1
 # See: https://pytorch.org/get-started/locally/ for the
 # matching torchaudio version/CUDA tag for your torch build.
 
+--extra-index-url https://download.pytorch.org/whl/cu128
 torch==2.11.0+cu128
 torchvision==0.26.0+cu128
 torchaudio==2.11.0+cu128
